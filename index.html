@@ -343,6 +343,149 @@
       line-height: 1.55;
     }
 
+    /* Website button test: add event ids, each becomes a clickable test button */
+    /* Pinned to the bottom-left corner of the window */
+    .event-side {
+      position: fixed;
+      left: 12px;
+      bottom: 12px;
+      z-index: 40;
+      width: min(400px, calc(100vw - 24px));
+      max-height: calc(100vh - 90px);
+      overflow-y: auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    .event-panel {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      text-align: left;
+    }
+
+    .event-panel h2 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .event-panel .hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .event-panel code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 0.74rem;
+      background: var(--badge-bg);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .event-add {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .event-add input {
+      flex: 1;
+      min-width: 180px;
+      min-height: 36px;
+      padding: 0.4rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.85rem;
+    }
+
+    .event-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+    }
+
+    .event-item {
+      display: inline-flex;
+      align-items: stretch;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+
+    .event-item .test-btn {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      padding: 0.4rem 0.75rem;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .event-item .test-btn:hover {
+      background: var(--btn-hover);
+    }
+
+    .event-item .kind {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 0.5rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border-left: 1px solid var(--border);
+    }
+
+    .event-item .kind.go { background: rgba(16, 185, 129, 0.14); color: #059669; }
+    .event-item .kind.no { background: rgba(239, 68, 68, 0.1); color: #dc2626; }
+
+    .event-add select {
+      min-height: 36px;
+      padding: 0.4rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.82rem;
+    }
+
+    .event-item .remove-btn {
+      background: var(--badge-bg);
+      color: var(--text-muted);
+      border: none;
+      border-left: 1px solid var(--border);
+      padding: 0 0.55rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .event-item .remove-btn:hover {
+      color: #ef4444;
+    }
+
+    .event-empty {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .event-status {
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      min-height: 1.1rem;
+    }
+
     /* Minimal Footer with Safe Area */
     footer {
       text-align: center;
@@ -372,6 +515,12 @@
         gap: 0.45rem;
         width: 100%;
         justify-content: flex-start;
+      }
+
+      .event-side {
+        left: 8px;
+        bottom: 8px;
+        width: calc(100vw - 16px);
       }
 
       .id-badge {
@@ -451,6 +600,7 @@
     </div>
   </header>
 
+
   <!-- Clean, Simple & Light Background (Dynamically updates with Environment) -->
   <main>
     <div class="minimal-wrap">
@@ -460,7 +610,31 @@
         Lightweight host page for testing the Intentick Preprod widget script on mobile and desktop devices.
       </p>
     </div>
+
   </main>
+
+  <!-- Website button test: top left, under the header -->
+  <aside class="event-side">
+  <section class="event-panel" aria-label="Website button test">
+    <h2>Website button test</h2>
+    <p class="hint">
+      Add an id and choose how it is put on the button, to test both cases. Each one becomes a button on this page.
+      <code>data-intentick-event-id</code> should open the chat and start the automation. A normal <code>id</code>
+      should do nothing. Separate several ids with commas. One word, capital letters count.
+    </p>
+    <form class="event-add" id="event-form" autocomplete="off">
+      <input id="event-input" type="text" placeholder="e.g. Booknow, request-quote" aria-label="Id" />
+      <select id="event-kind" aria-label="Attribute to use">
+        <option value="event">data-intentick-event-id</option>
+        <option value="id">id (other id)</option>
+      </select>
+      <button type="submit" class="btn-action">Add</button>
+      <button type="button" class="btn-clear" id="event-clear" onclick="clearEventIds()">Clear all</button>
+    </form>
+    <div class="event-list" id="event-list"></div>
+    <p class="event-status" id="event-status" aria-live="polite"></p>
+  </section>
+  </aside>
 
   <footer>
     <p><span id="footer-env-label">Intentick Preprod</span> &bull; <code id="footer-script-url">https://preprod.intentick.com/intentick_widget.js</code></p>
@@ -675,6 +849,120 @@
       const savedTheme = localStorage.getItem("intentick_theme") || "light";
       document.documentElement.setAttribute("data-theme", savedTheme);
       updateThemeDisplay(savedTheme);
+    });
+
+    // ---- Website button test: ids saved in this browser, each shown as a clickable test button ----
+    // kind "event": the button gets data-intentick-event-id (should start the automation)
+    // kind "id":    the button gets a normal id (should NOT start it)
+    const EVENT_IDS_KEY = "intentick_test_event_ids";
+
+    function loadEventIds() {
+      try {
+        const v = JSON.parse(localStorage.getItem(EVENT_IDS_KEY) || "[]");
+        if (!Array.isArray(v)) return [];
+        // older saves were plain strings: they were event ids
+        return v
+          .map((x) => (typeof x === "string" ? { id: x, kind: "event" } : x))
+          .filter((x) => x && typeof x.id === "string" && x.id && (x.kind === "event" || x.kind === "id"));
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveEventIds(items) {
+      if (items.length) localStorage.setItem(EVENT_IDS_KEY, JSON.stringify(items));
+      else localStorage.removeItem(EVENT_IDS_KEY);
+    }
+
+    function setEventStatus(text) {
+      const el = document.getElementById("event-status");
+      if (el) el.textContent = text || "";
+    }
+
+    const kindLabel = (kind) => (kind === "event" ? "data-intentick-event-id" : "id");
+
+    function renderEventIds() {
+      const list = document.getElementById("event-list");
+      if (!list) return;
+      const items = loadEventIds();
+      list.textContent = "";
+      if (!items.length) {
+        const empty = document.createElement("span");
+        empty.className = "event-empty";
+        empty.textContent = "No ids yet. Add one above.";
+        list.appendChild(empty);
+      }
+      items.forEach((item) => {
+        const wrap = document.createElement("span");
+        wrap.className = "event-item";
+
+        // Only this button carries the attribute, so the remove button never starts an automation
+        const test = document.createElement("button");
+        test.type = "button";
+        test.className = "test-btn";
+        test.textContent = item.id;
+        if (item.kind === "event") test.setAttribute("data-intentick-event-id", item.id);
+        else test.id = item.id;
+        test.addEventListener("click", () => setEventStatus("Clicked " + kindLabel(item.kind) + '="' + item.id + '"'));
+
+        const tag = document.createElement("span");
+        tag.className = "kind " + (item.kind === "event" ? "go" : "no");
+        tag.textContent = item.kind === "event" ? "event id: starts" : "id: ignored";
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "remove-btn";
+        remove.textContent = "\u00d7";
+        remove.setAttribute("aria-label", "Remove " + item.id);
+        remove.addEventListener("click", () => removeEventId(item));
+
+        wrap.append(test, tag, remove);
+        list.appendChild(wrap);
+      });
+      const clear = document.getElementById("event-clear");
+      if (clear) clear.disabled = !items.length;
+    }
+
+    // "Booknow, request-quote" adds both with the chosen attribute; spaces are removed and duplicates skipped
+    function addEventIds(text, kind) {
+      const items = loadEventIds();
+      let added = 0;
+      String(text).split(",").forEach((part) => {
+        const id = part.replace(/\s+/g, "").slice(0, 100);
+        if (id && !items.some((x) => x.id === id && x.kind === kind)) {
+          items.push({ id, kind });
+          added++;
+        }
+      });
+      saveEventIds(items);
+      renderEventIds();
+      setEventStatus(added ? "Added " + added + " (" + kindLabel(kind) + ")" : "");
+    }
+
+    function removeEventId(item) {
+      saveEventIds(loadEventIds().filter((x) => !(x.id === item.id && x.kind === item.kind)));
+      renderEventIds();
+      setEventStatus('Removed "' + item.id + '"');
+    }
+
+    function clearEventIds() {
+      saveEventIds([]);
+      renderEventIds();
+      setEventStatus("Cleared all ids");
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("event-form");
+      const input = document.getElementById("event-input");
+      if (form && input) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          addEventIds(input.value, document.getElementById("event-kind").value);
+          input.value = "";
+          input.focus();
+        });
+      }
+      renderEventIds();
     });
   </script>
 </body>
